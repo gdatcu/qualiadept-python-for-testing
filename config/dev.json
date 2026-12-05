@@ -1,0 +1,7 @@
+{
+  "base_url": "http://localhost:8080",
+  "api_base_url": "http://localhost:3000",
+  "timeout": 5,
+  "read_only": false,
+  "admin_user": "Admin"
+}

@@ -1,0 +1,85 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1-5"   # Monday–Friday, 05:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-api:
+    name: Unit + API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit and API tests
+        run: pytest -m "unit or api" --alluredir=allure-results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: allure-results-unit-api
+          path: allure-results
+          retention-days: 14
+
+  ui:
+    name: UI (headless Chrome)
+    runs-on: ubuntu-latest
+    needs: unit-api
+    timeout-minutes: 30
+    env:
+      HEADLESS: "true"
+      HRM_USER: ${{ secrets.HRM_USER || 'Admin' }}
+      HRM_PASS: ${{ secrets.HRM_PASS || 'admin123' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: UI tests
+        run: pytest -m ui --alluredir=allure-results
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: allure-results-ui
+          path: allure-results
+          retention-days: 14
+
+  report:
+    name: Allure report
+    runs-on: ubuntu-latest
+    needs: [unit-api, ui]
+    if: always()
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: allure-results-*
+          path: allure-results
+          merge-multiple: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Generate the Allure report
+        run: npx --yes allure generate ./allure-results
+      - uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 30
