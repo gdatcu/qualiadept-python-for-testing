@@ -1,0 +1,3 @@
+# Static configuration for Allure Report 3 (npx allure generate)
+name: QualiAdept – Python for Test Automation
+output: ./allure-report

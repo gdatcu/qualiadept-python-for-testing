@@ -1,0 +1,32 @@
+[
+  {
+    "endpoint": "/orders",
+    "status": 200,
+    "ms": 640
+  },
+  {
+    "endpoint": "/login",
+    "status": 200,
+    "ms": 95
+  },
+  {
+    "endpoint": "/orders",
+    "status": 503,
+    "ms": 3010
+  },
+  {
+    "endpoint": "/orders",
+    "status": 201,
+    "ms": 1000
+  },
+  {
+    "endpoint": "/login",
+    "status": 401,
+    "ms": 88
+  },
+  {
+    "endpoint": "/books",
+    "status": 200,
+    "ms": 1500
+  }
+]
