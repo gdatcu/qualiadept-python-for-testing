@@ -1,0 +1,7 @@
+{
+  "base_url": "https://opensource-demo.orangehrmlive.com",
+  "api_base_url": "https://simple-books-api.click",
+  "timeout": 10,
+  "read_only": false,
+  "admin_user": "Admin"
+}

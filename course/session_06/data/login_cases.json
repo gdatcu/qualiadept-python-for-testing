@@ -1,0 +1,44 @@
+[
+  {
+    "id": "admin-valid",
+    "username": "Admin",
+    "password": "QaAdmin#2026",
+    "expected": "OK"
+  },
+  {
+    "id": "username-uppercase",
+    "username": "ADMIN",
+    "password": "QaAdmin#2026",
+    "expected": "OK"
+  },
+  {
+    "id": "username-with-spaces",
+    "username": "  Admin ",
+    "password": "QaAdmin#2026",
+    "expected": "OK"
+  },
+  {
+    "id": "password-wrong-case",
+    "username": "Admin",
+    "password": "qaadmin#2026",
+    "expected": "INVALID_CREDENTIALS"
+  },
+  {
+    "id": "unknown-user",
+    "username": "nobody",
+    "password": "Anything#123",
+    "expected": "INVALID_CREDENTIALS"
+  },
+  {
+    "id": "empty-password",
+    "username": "Admin",
+    "password": "",
+    "expected": "REQUIRED"
+  },
+  {
+    "id": "inactive-account",
+    "username": "former.employee",
+    "password": "Left#2024",
+    "expected": "INACTIVE"
+  }
+]

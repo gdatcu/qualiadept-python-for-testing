@@ -1,0 +1,7 @@
+{
+  "base_url": "https://hr.qualiadept.example",
+  "api_base_url": "https://api.qualiadept.example",
+  "timeout": 15,
+  "read_only": true,
+  "admin_user": "qa.readonly"
+}
