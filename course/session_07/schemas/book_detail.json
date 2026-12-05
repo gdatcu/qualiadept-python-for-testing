@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book detail (GET /books/{id})",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "type",
+    "available",
+    "author",
+    "isbn",
+    "price",
+    "current-stock"
+  ],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "fiction",
+        "non-fiction"
+      ]
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isbn": {
+      "type": "string",
+      "pattern": "^[0-9]{9}[0-9X]$"
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "current-stock": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
