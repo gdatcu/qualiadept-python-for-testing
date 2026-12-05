@@ -1,0 +1,5 @@
+username,password,expected_status
+admin_qa,Pass123!,200
+standard_user,User987!,200
+blocked_user,Pass123!,403
+invalid_user,WrongPass,401

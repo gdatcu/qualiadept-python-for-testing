@@ -1,0 +1,27 @@
+[
+  {
+    "order_id": "ORD-104",
+    "status": "completed",
+    "total": 1250.0
+  },
+  {
+    "order_id": "ORD-101",
+    "status": "completed",
+    "total": 499.99
+  },
+  {
+    "order_id": "ORD-107",
+    "status": "pending",
+    "total": 3000.0
+  },
+  {
+    "order_id": "ORD-102",
+    "status": "completed",
+    "total": 500.0
+  },
+  {
+    "order_id": "ORD-109",
+    "status": "cancelled",
+    "total": 800.0
+  }
+]

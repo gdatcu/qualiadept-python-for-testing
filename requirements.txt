@@ -1,0 +1,7 @@
+# Pinned versions, checked in December 2026 (see README): identical runs locally and in CI
+pytest==9.2.0
+requests==2.34.2
+jsonschema==4.26.0
+selenium>=4.43,<5
+selene==2.0.0rc10
+allure-pytest==2.16.2

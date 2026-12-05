@@ -1,0 +1,17 @@
+[
+  {
+    "email": "ana.pop@qa.ro",
+    "role": "admin",
+    "password": "Pass123!"
+  },
+  {
+    "email": "stefan.ionescu@qa.ro",
+    "role": "viewer",
+    "password": "User987!"
+  },
+  {
+    "email": "maria.ștefănescu@qa.ro",
+    "role": "auditor",
+    "password": "Audit#2026"
+  }
+]

@@ -1,0 +1,5 @@
+[
+  {"id": "wrong-password", "username": "Admin", "password": "wrong-password-123"},
+  {"id": "unknown-user", "username": "qa-unknown-user", "password": "admin123"},
+  {"id": "username-case", "username": "ADMIN-X", "password": "admin123"}
+]

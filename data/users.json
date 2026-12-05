@@ -1,0 +1,18 @@
+[
+  {
+    "username": "Admin",
+    "password": "QaAdmin#2026",
+    "role": "Admin"
+  },
+  {
+    "username": "ana.popescu",
+    "password": "Parola#Ana1",
+    "role": "ESS"
+  },
+  {
+    "username": "former.employee",
+    "password": "Left#2024",
+    "role": "ESS",
+    "active": false
+  }
+]
